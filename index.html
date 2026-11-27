@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El rescate del gatito – Leo jugando</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2a32;--or:#ff8a3d;--te:#1fa39a;--ye:#ffd45c;--pk:#ff6f91;--bl:#3d7bff;--rd:#e5484d;--bg:#fff7ec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Andika',system-ui,sans-serif;overflow-x:hidden;user-select:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.stars{font-family:'Baloo 2';font-size:26px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:2px 14px;box-shadow:0 3px 0 var(--ink)}
+.home{font-size:26px;background:none;border:0;cursor:pointer}
+.screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 65px);padding:12px 14px 30px;text-align:center}
+.screen.on{display:flex}
+h1{font-family:'Baloo 2';font-size:clamp(42px,9vw,76px);margin:0;color:var(--or);line-height:1.05}
+h2{font-family:'Baloo 2';font-size:clamp(30px,6vw,48px);margin:8px}
+.hero{font-size:clamp(90px,20vw,150px);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.btn{font-family:'Baloo 2';font-size:clamp(21px,4vw,30px);border:4px solid var(--ink);border-radius:24px;padding:9px 25px;background:var(--te);color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--ink);margin:9px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn.y{background:var(--ye);color:var(--ink)}
+.tip{font-size:16px;color:#756d7d;max-width:600px}
+.msg{font-family:'Baloo 2';font-size:clamp(21px,4vw,28px);min-height:42px;color:var(--te);margin:8px}
+.prog{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px;max-width:600px}
+.prog span{width:15px;height:15px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.prog span.d{background:var(--te)}.prog span.c{background:var(--ye)}
+.scene{font-size:clamp(45px,9vw,78px);min-height:1.1em;margin:0 0 10px}
+.sentence{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;max-width:1050px}
+.word{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 10px 5px;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;align-items:center;min-width:78px}
+.word.done{background:#dff5f1}
+.pic{font-size:34px;height:40px;opacity:.16;transition:.25s}
+.word.done .pic{opacity:1;transform:scale(1.12)}
+.syls{display:flex;gap:1px;align-items:center}
+.syl{font-size:clamp(27px,5.3vw,49px);font-weight:bold;padding:0 3px;border-radius:10px;cursor:pointer;border-bottom:5px solid transparent;line-height:1.2}
+.syl.a{color:var(--bl)}.syl.b{color:var(--rd)}
+.syl.next{border-bottom-color:var(--ye);background:#fff3c4;animation:hint 1s infinite}
+.syl.lit{background:var(--ye);color:var(--ink)}
+@keyframes hint{50%{opacity:.55}}
+.hidden{display:none!important}
+.full{font-size:clamp(28px,5vw,48px);font-weight:bold;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 18px;max-width:950px;margin:10px auto}
+.target{font-size:clamp(55px,12vw,100px);font-weight:bold;background:#fff;border:4px solid var(--ink);border-radius:28px;padding:4px 30px;box-shadow:0 6px 0 var(--ink);margin:12px 0 22px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.opt{font-size:clamp(70px,14vw,105px);background:#fff;border:4px solid var(--ink);border-radius:28px;width:clamp(115px,24vw,160px);height:clamp(115px,24vw,160px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.opt.ok{background:#c9f1e7}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.trophy{font-size:clamp(100px,22vw,170px);animation:bob 1.5s infinite}
+.big{font-family:'Baloo 2';font-size:clamp(30px,6vw,48px);margin:4px}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 1.8s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style></head>
+<body>
+<div class="top"><button class="home" id="homeBtn" title="Inicio">🏠</button><div class="stars">⭐ <span id="starN">0</span></div></div>
+<section class="screen on" id="sStart">
+ <div class="hero">🐱</div><h1>El rescate del gatito</h1>
+ <p class="msg" style="color:var(--ink)">¡Vamos a leer jugando!</p>
+ <p class="tip">Lee cada palabra sílaba por sílaba. Después, lee la oración completa y juega a encontrar las palabras.</p>
+ <button class="btn" id="go">▶ ¡Empezar!</button>
+</section>
+<section class="screen" id="sRead">
+ <div class="prog" id="prog"></div><div class="scene" id="scene"></div>
+ <div class="sentence" id="sent"></div><div class="msg" id="rmsg"></div>
+ <div id="fullBox" class="hidden"><div class="full" id="full"></div>
+ <button class="btn y" id="readIt">⭐ ¡La leí!</button></div>
+</section>
+<section class="screen" id="sGame">
+ <div class="prog" id="gprog"></div><p class="big">Lee y toca el dibujo</p>
+ <div class="target" id="target"></div><div class="opts" id="opts"></div><div class="msg" id="gmsg"></div>
+</section>
+<section class="screen" id="sEnd">
+ <div class="trophy">🏆</div><p class="big">¡Eres un gran lector!</p>
+ <p class="msg">Ganaste <b id="endStars">0</b> estrellas ⭐</p>
+ <button class="btn" id="again">↺ Jugar otra vez</button>
+</section>
+<script>
+const LINES=[
+"Una mañana, Benjamín escuchó un maullido cerca de su casa.",
+"Salió al patio para descubrir de dónde venía ese sonido.",
+"Detrás de unas cajas encontró un pequeño gatito gris y asustado.",
+"El animal estaba asustado y no podía salir del lugar.",
+"Benjamín llamó a su papá para pedirle ayuda.",
+"Juntos movieron las cajas con mucho cuidado para no lastimarlo.",
+"Cuando el gatito quedó libre, corrió hacia una planta.",
+"Parecía tener hambre, así que su papá le dejó agua.",
+"Después preguntaron a los vecinos si alguien conocía al animal.",
+"Una señora llegó y contó que el gatito era suyo.",
+"Había escapado mientras jugaba.",
+"La señora agradeció la ayuda de Benjamín y su papá.",
+"Benjamín se alegró al verlo.",
+"Antes de entrar, lo acarició y se despidió.",
+"Ese día comprendió que ayudar a un animal también es un acto de cariño.",
+"Se sintió feliz por haberlo ayudado y volvió tranquilo a casa."
+];
+const SCENES=["🏡👂🐱","🚪🌳👦","📦🐈‍⬛😟","🐱📦","👦📞👨","👨‍👦📦","🐈‍⬛🌿","🐱💧","🏘️👨‍👩‍👧","👩🐈","🐈💨","🙏🐱","👦😊","🤲🐈","❤️🐾","🏡😊"];
+const EMOJI={"Benjamín":"👦","papá":"👨","mamá":"👩","gatito":"🐱","animal":"🐾","casa":"🏡","cajas":"📦","agua":"💧","planta":"🪴","señora":"👩","vecinos":"🏘️","patio":"🌳","maullido":"🐱","sonido":"🔊","hambre":"🍽️","cariño":"❤️","ayuda":"🤝","día":"☀️","lugar":"📍","tranquilo":"😌","feliz":"😊"};
+const PRAISE=["¡Muy bien!","¡Genial!","¡Súper!","¡Bravo!","¡Excelente!","¡Lo lograste!"];
+let stars=0,si=0,order=[],pos=0,gi=0,gList=[],tries=0,lock=false;
+const $=id=>document.getElementById(id),rnd=a=>a[Math.floor(Math.random()*a.length)];
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
+function addStar(){stars++;$("starN").textContent=stars}
+const SYLLABLES={
+"una":"u-na","mañana":"ma-ña-na","benjamín":"ben-ja-mín","escuchó":"es-cu-chó","un":"un","del":"del","es":"es","lugar":"lu-gar","maullido":"mau-lli-do","cerca":"cer-ca","de":"de","su":"su","casa":"ca-sa","salió":"sa-lió","al":"al","patio":"pa-tio","para":"pa-ra","descubrir":"des-cu-brir","dónde":"dón-de","venía":"ve-ní-a","ese":"e-se","sonido":"so-ni-do","detrás":"de-trás","unas":"u-nas","cajas":"ca-jas","encontró":"en-con-tró","pequeño":"pe-que-ño","gatito":"ga-ti-to","gris":"gris","y":"y","asustado":"a-sus-ta-do","el":"el","animal":"a-ni-mal","estaba":"es-ta-ba","no":"no","podía":"po-dí-a","salir":"sa-lir","llamó":"lla-mó","papá":"pa-pá","pedirle":"pe-dir-le","ayuda":"a-yu-da","juntos":"jun-tos","movieron":"mo-vie-ron","las":"las","con":"con","mucho":"mu-cho","cuidado":"cui-da-do","poco":"po-co","lastimarlo":"las-ti-mar-lo","cuando":"cuan-do","quedó":"que-dó","libre":"li-bre","corrió":"co-rrió","hacia":"ha-cia","una":"u-na","planta":"plan-ta","parecía":"pa-re-cí-a","tener":"te-ner","hambre":"ham-bre","así":"a-sí","que":"que","le":"le","dejó":"de-jó","agua":"a-gua","después":"des-pués","preguntaron":"pre-gun-ta-ron","a":"a","los":"los","vecinos":"ve-ci-nos","si":"si","alguien":"al-guien","conocía":"co-no-cí-a","alguien":"al-guien","la":"la","señora":"se-ño-ra","llegó":"lle-gó","contó":"con-tó","era":"e-ra","suyo":"su-yo","había":"ha-bí-a","escapado":"es-ca-pa-do","mientras":"mien-tras","jugaba":"ju-ga-ba","agradeció":"a-gra-de-ció","su":"su","ayuda":"a-yu-da","se":"se","alegró":"a-le-gró","verlo":"ver-lo","antes":"an-tes","entrar":"en-trar","lo":"lo","acarició":"a-ca-ri-ció","despidió":"des-pi-dió","ese":"e-se","día":"dí-a","comprendió":"com-pren-dió","ayudar":"a-yu-dar","también":"tam-bién","acto":"ac-to","cariño":"ca-ri-ño","sintió":"sin-tió","feliz":"fe-liz","por":"por","haberlo":"ha-ber-lo","ayudado":"a-yu-da-do","volvió":"vol-vió","tranquilo":"tran-qui-lo"};
+function syllables(word){
+ const key=word.toLocaleLowerCase("es");
+ return (SYLLABLES[key]||key).split("-").map((part,i,all)=>i===0&&/^[A-ZÁÉÍÓÚÜÑ]/.test(word)?part.charAt(0).toLocaleUpperCase("es")+part.slice(1):part);
+}
+function loadSentence(){
+ $("prog").innerHTML="";for(let i=0;i<LINES.length;i++){let d=document.createElement("span");if(i<si)d.className="d";else if(i===si)d.className="c";$("prog").append(d)}
+ $("scene").textContent=SCENES[si];$("rmsg").textContent="Toca la sílaba que brilla 👆";$("fullBox").classList.add("hidden");
+ let box=$("sent");box.innerHTML="";order=[];pos=0;
+ let words=LINES[si].replace(/[.,;:!?]/g,"").split(/\s+/);
+ words.forEach((raw,wi)=>{
+  let clean=raw.replace(/[¿¡.,;:!?]/g,""),parts=syllables(clean),card=document.createElement("div");card.className="word";
+  // Mantiene mayúsculas al inicio de cada oración y en nombres propios.
+  if (/^[A-ZÁÉÍÓÚÜÑ]/.test(raw)) parts[0] = parts[0].charAt(0).toLocaleUpperCase("es") + parts[0].slice(1);
+  let pic=document.createElement("div");pic.className="pic";pic.textContent=EMOJI[clean]||"✨";
+  let syls=document.createElement("div");syls.className="syls";
+  parts.forEach((part,k)=>{let sp=document.createElement("span");sp.className="syl "+(k%2?"b":"a");sp.textContent=part;sp.onclick=()=>tapSyl(sp);syls.append(sp);order.push({sp,card,last:k===parts.length-1,word:clean})});
+  card.append(pic,syls);box.append(card);
+ });
+ if(order.length)order[0].sp.classList.add("next");
+}
+function tapSyl(sp){
+ let cur=order[pos];if(!cur)return;
+ if(cur.sp!==sp){sp.classList.add("shake");setTimeout(()=>sp.classList.remove("shake"),350);$("rmsg").textContent="Sigue la sílaba que está iluminada.";return}
+ sp.classList.remove("next");sp.classList.add("lit");
+ if(cur.last){cur.card.classList.add("done");$("rmsg").textContent=rnd(PRAISE)}
+ pos++;
+ if(pos<order.length)order[pos].sp.classList.add("next");
+ else{$("full").textContent=LINES[si];$("fullBox").classList.remove("hidden");$("rmsg").textContent="¡Ahora lee la oración completa!"}
+}
+$("readIt").onclick=()=>{addStar();si++;if(si<LINES.length)loadSentence();else startGame()};
+const VOCAB=[["gatito","🐱"],["Benjamín","👦"],["cajas","📦"],["papá","👨"],["agua","💧"],["planta","🪴"],["señora","👩"],["vecinos","🏘️"],["casa","🏡"],["cariño","❤️"]];
+function startGame(){gList=[...VOCAB].sort(()=>Math.random()-.5);gi=0;show("sGame");loadQ()}
+function loadQ(){
+ $("gprog").innerHTML="";for(let i=0;i<gList.length;i++){let d=document.createElement("span");if(i<gi)d.className="d";else if(i===gi)d.className="c";$("gprog").append(d)}
+ tries=0;let [word,emoji]=gList[gi];$("target").textContent=word;$("gmsg").textContent="";
+ let opts=[emoji,...VOCAB.filter(v=>v[1]!==emoji).sort(()=>Math.random()-.5).slice(0,2).map(v=>v[1])].sort(()=>Math.random()-.5);
+ $("opts").innerHTML="";opts.forEach(o=>{let d=document.createElement("div");d.className="opt";d.textContent=o;d.onclick=()=>pick(d,o===emoji);$("opts").append(d)});
+}
+function pick(d,ok){if(lock)return;if(ok){lock=true;d.classList.add("ok");if(tries===0)addStar();$("gmsg").textContent=rnd(PRAISE);setTimeout(()=>{lock=false;gi++;if(gi<gList.length)loadQ();else end()},850)}else{tries++;d.classList.add("shake");$("gmsg").textContent="¡Casi! Lee otra vez 👀";setTimeout(()=>d.classList.remove("shake"),350)}}
+function end(){$("endStars").textContent=stars;show("sEnd");confetti()}
+function confetti(){["⭐","🎉","✨","🌟"].forEach((e,j)=>{for(let i=0;i<5;i++){let c=document.createElement("div");c.className="conf";c.textContent=e;c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.append(c);setTimeout(()=>c.remove(),2200)}})}
+function restart(){stars=0;$("starN").textContent=0;si=0;show("sRead");loadSentence()}
+$("go").onclick=restart;$("again").onclick=restart;$("homeBtn").onclick=()=>show("sStart");
+</script></body></html>
